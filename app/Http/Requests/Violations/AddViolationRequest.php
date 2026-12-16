@@ -9,10 +9,7 @@ class AddViolationRequest extends FormRequest
 
     public function authorize(): bool
     {
-        if ($this->user()->role->name == "moderator" || $this->user()->role->name == "admin") {
-            return true;
-        }
-        return false;
+        return $this->user()->can('moderator');
     }
 
 

@@ -40,6 +40,16 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    public function roleName(): string
+    {
+        return $this->role->name;
+    }
+
+    public function hasRole(string $roleName): bool
+    {
+        return $this->roleName() === $roleName;
+    }
+
     /**
      * Get the attributes that should be cast.
      *

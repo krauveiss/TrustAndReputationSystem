@@ -24,7 +24,7 @@ class ReportService
         if ($user->id == $target->id) {
             throw new SelfReportException();
         }
-        if ($target->role->name == 'admin') {
+        if ($target->hasRole('admin')) {
             throw new WrongUserException();
         }
 

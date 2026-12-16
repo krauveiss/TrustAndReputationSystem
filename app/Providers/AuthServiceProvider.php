@@ -23,12 +23,12 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define(
             'admin',
             fn($user) =>
-            $user->role->name === 'admin'
+            $user->hasRole('admin')
         );
 
         Gate::define(
             'moderator',
-            fn($user) => ($user->role->name === 'moderator' || $user->role->name === "admin")
+            fn($user) => $user->hasRole('moderator') || $user->hasRole('admin')
         );
     }
 }

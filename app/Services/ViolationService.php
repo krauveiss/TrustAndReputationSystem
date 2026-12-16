@@ -27,7 +27,7 @@ class ViolationService
         if (!$user) {
             throw new UserNotFoundException();
         }
-        if ($user->role->name != 'user') {
+        if (!$user->hasRole('user')) {
             $moderator->role_id = 1;
             $moderator->save();
             $this->log_service->log($user_id, $moderator, 'prohibited action(add violation)', "params: {$type}({$severity})");

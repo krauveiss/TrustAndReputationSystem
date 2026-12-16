@@ -67,9 +67,11 @@ class AuthController extends Controller
     }
 
 
-    public function me()
+    public function me(Request $request)
     {
-        return response()->json(['role' => request()->user()->role['name']]);
+        $user = $request->user();
+
+        return response()->json(['role' => $user->roleName()]);
     }
 
     public function logout(Request $request)

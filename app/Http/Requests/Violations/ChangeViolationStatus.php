@@ -8,10 +8,7 @@ class ChangeViolationStatus extends FormRequest
 {
     public function authorize(): bool
     {
-        if ($this->user()->role->name == "admin") {
-            return true;
-        }
-        return false;
+        return $this->user()->can('admin');
     }
 
     public function rules(): array
